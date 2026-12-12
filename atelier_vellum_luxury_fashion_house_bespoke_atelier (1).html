@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER VELLUM — Sculpted Silhouettes & Bespoke Couture</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F6F4F0',
+            linen: '#EBE7DF',
+            obsidian: '#111111',
+            stone: '#7A756C',
+            hairline: '#DCD7CD',
+            ochre: '#A67C52',
+            carmine: '#8B1E1E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          transitionTimingFunction: {
+            editorial: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Editorial Styling & Scrollbar */
+    body {
+      background-color: #F6F4F0;
+      color: #111111;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F4F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DCD7CD;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7A756C;
+    }
+
+    /* Button Wipe Micro-interaction */
+    .btn-editorial {
+      position: relative;
+      overflow: hidden;
+      transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease;
+      z-index: 1;
+    }
+    .btn-editorial::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: #111111;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+    .btn-editorial:hover::before {
+      transform: scaleY(1);
+    }
+    .btn-editorial:hover {
+      color: #F6F4F0;
+    }
+
+    .btn-editorial-light::before {
+      background-color: #F6F4F0;
+    }
+    .btn-editorial-light:hover {
+      color: #111111;
+    }
+
+    /* Lookbook Hotspot Pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .hotspot-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1px solid #F6F4F0;
+      animation: pulseRing 2.4s infinite cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Macro Zoom Effect */
+    .macro-zoom-container {
+      cursor: zoom-in;
+    }
+    .macro-zoom-container.zoomed {
+      cursor: zoom-out;
+    }
+    .macro-zoom-container.zoomed img {
+      transform: scale(2.15);
+    }
+
+    /* Subtle Hero Scale Animation */
+    @keyframes slowBreath {
+      0% { transform: scale(1.0); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1.0); }
+    }
+    .hero-image-animate {
+      animation: slowBreath 24s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="selection:bg-obsidian selection:text-alabaster">
+
+  <!-- ===================================================================== -->
+  <!-- GLOBAL STICKY NAVIGATION BAR                                          -->
+  <!-- ===================================================================== -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 ease-editorial text-alabaster border-b border-transparent">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Left Navigation Links (Desktop) -->
+      <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-[0.16em] font-medium">
+        <a href="#collections" class="hover:opacity-60 transition-opacity">Collections</a>
+        <a href="#lookbook" class="hover:opacity-60 transition-opacity">Lookbook</a>
+        <a href="#bespoke" class="hover:opacity-60 transition-opacity">Bespoke Atelier</a>
+        <a href="#house" class="hover:opacity-60 transition-opacity">The House</a>
+      </nav>
+
+      <!-- Mobile Menu Trigger -->
+      <div class="flex lg:hidden items-center">
+        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="p-2 -ml-2 focus:outline-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M3 7h18M3 12h14M3 17h18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Center Brand Logotype -->
+      <a href="#" class="font-serif text-xl sm:text-2xl lg:text-[26px] tracking-[0.22em] font-normal uppercase text-center select-none">
+        ATELIER VELLUM
+      </a>
+
+      <!-- Right Utilities: Search, Currency, Saved, Bag -->
+      <div class="flex items-center space-x-3 sm:space-x-6">
+        <!-- Search Trigger -->
+        <button id="search-open-btn" aria-label="Search Archive" class="p-1.5 hover:opacity-60 transition-opacity flex items-center space-x-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7.5" />
+            <path stroke-linecap="square" d="M16.5 16.5L21 21" />
+          </svg>
+          <span class="hidden xl:inline font-mono text-[11px] uppercase tracking-[0.14em]">Search</span>
+        </button>
+
+        <!-- Multi-Currency Switcher -->
+        <div class="relative">
+          <label for="currency-selector" class="sr-only">Currency</label>
+          <select id="currency-selector" class="bg-transparent font-mono text-[11px] uppercase tracking-[0.12em] cursor-pointer focus:outline-none border-b border-current/40 pb-0.5 pr-1">
+            <option value="USD" class="text-obsidian bg-alabaster">USD $</option>
+            <option value="NGN" class="text-obsidian bg-alabaster">NGN ₦</option>
+            <option value="EUR" class="text-obsidian bg-alabaster">EUR €</option>
+            <option value="GBP" class="text-obsidian bg-alabaster">GBP £</option>
+          </select>
+        </div>
+
+        <!-- Wishlist Trigger -->
+        <button id="wishlist-open-btn" aria-label="Saved Pieces" class="p-1.5 hover:opacity-60 transition-opacity flex items-center space-x-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M12 20.5s-7.5-4.7-7.5-10.3A4.7 4.7 0 019.2 5.5c1.6 0 2.8.8 2.8.8s1.2-.8 2.8-.8a4.7 4.7 0 014.7 4.7c0 5.6-7.5 10.3-7.5 10.3z" />
+          </svg>
+          <span id="wishlist-count-badge" class="font-mono text-[11px]">(0)</span>
+        </button>
+
+        <!-- Shopping Bag Trigger -->
+        <button id="bag-open-btn" aria-label="Shopping Bag" class="p-1.5 hover:opacity-60 transition-opacity flex items-center space-x-1.5">
+          <span class="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.14em]">Bag</span>
+          <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M5 7h14l-1 13H6L5 7z" />
+            <path d="M9 7V5a3 3 0 016 0v2" />
+          </svg>
+          <span id="bag-count-badge" class="font-mono text-[11px]">(0)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu-panel" class="hidden lg:hidden bg-alabaster text-obsidian border-b border-hairline px-6 py-6 space-y-4">
+      <a href="#collections" class="mobile-nav-link block font-serif text-2xl">Collections</a>
+      <a href="#lookbook" class="mobile-nav-link block font-serif text-2xl">Interactive Lookbook</a>
+      <a href="#bespoke" class="mobile-nav-link block font-serif text-2xl">Bespoke Atelier</a>
+      <a href="#house" class="mobile-nav-link block font-serif text-2xl">The House & Designer</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: FULL-VIEWPORT EDITORIAL HERO                               -->
+  <!-- ===================================================================== -->
+  <section class="relative w-full h-screen min-h-[680px] bg-obsidian overflow-hidden flex items-end">
+    <!-- Hero Campaign Image with Fallback -->
+    <img 
+      src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=2000&q=85" 
+      onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1C1B19/F6F4F0?text=ATELIER+VELLUM+COLLECTION+04';"
+      alt="Atelier Vellum Collection 04 Editorial Campaign" 
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-85 hero-image-animate"
+    />
+    <!-- Architectural Vignette -->
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/30 to-obsidian/40"></div>
+
+    <!-- Hero Editorial Copy -->
+    <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-12 pb-14 sm:pb-20 lg:pb-24">
+      <div class="max-w-3xl text-alabaster">
+        <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-alabaster/80 mb-4">
+          COLLECTION 04 — SCULPTED SILHOUETTES
+        </p>
+        <h1 class="font-serif font-light text-4xl sm:text-6xl lg:text-[78px] leading-[1.03] tracking-[-0.02em] mb-6">
+          Architecture in <span class="italic font-normal">Motion</span>, Woven in Raw Silk
+        </h1>
+        <p class="text-sm sm:text-base text-alabaster/85 font-normal max-w-xl leading-relaxed mb-9">
+          Hand-draped Tuscan linens, cold-pressed organic silks, and structural tailoring crafted in limited numbered editions.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#collections" class="btn-editorial btn-editorial-light border border-alabaster bg-alabaster text-obsidian px-8 py-4 font-mono text-xs uppercase tracking-[0.16em]">
+            Shop Ready-to-Wear
+          </a>
+          <a href="#bespoke" class="btn-editorial border border-alabaster/70 text-alabaster px-8 py-4 font-mono text-xs uppercase tracking-[0.16em]">
+            Commission Bespoke
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Right Archive Coordinates -->
+      <div class="hidden md:flex justify-between items-center mt-14 pt-6 border-t border-alabaster/20 font-mono text-[11px] uppercase tracking-[0.16em] text-alabaster/70">
+        <span>LAGOS — MILAN — PARIS ATELIERS</span>
+        <span>SCROLL TO EXPLORE ARCHIVE ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: CURATED COLLECTION GRID (INTERACTIVE STOREFRONT)           -->
+  <!-- ===================================================================== -->
+  <section id="collections" class="py-20 sm:py-28 border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between pb-10 border-b border-hairline gap-6">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-stone block mb-3">01 / READY-TO-WEAR ARCHIVE</span>
+          <h2 class="font-serif font-light text-4xl sm:text-5xl lg:text-6xl tracking-[-0.02em]">
+            Seasonal <span class="italic">Collection</span>
+          </h2>
+        </div>
+        <p class="text-sm text-stone max-w-md leading-relaxed">
+          Each garment is individually cut and finished in our atelier. Hover any silhouette to inspect movement, or select a size below to add immediately.
+        </p>
+      </div>
+
+      <!-- Filter & Sort Controls Bar -->
+      <div class="py-6 border-b border-hairline flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Category Tabs -->
+        <div id="category-tabs" class="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+          <button data-category="All" class="category-tab active-tab px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] bg-obsidian text-alabaster border border-obsidian whitespace-nowrap transition-colors">
+            All Pieces (8)
+          </button>
+          <button data-category="Outerwear" class="category-tab px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] bg-transparent text-obsidian border border-hairline hover:border-obsidian whitespace-nowrap transition-colors">
+            Outerwear
+          </button>
+          <button data-category="Tailoring" class="category-tab px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] bg-transparent text-obsidian border border-hairline hover:border-obsidian whitespace-nowrap transition-colors">
+            Tailoring
+          </button>
+          <button data-category="Dresses & Silks" class="category-tab px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] bg-transparent text-obsidian border border-hairline hover:border-obsidian whitespace-nowrap transition-colors">
+            Dresses & Silks
+          </button>
+          <button data-category="Essentials" class="category-tab px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] bg-transparent text-obsidian border border-hairline hover:border-obsidian whitespace-nowrap transition-colors">
+            Essentials
+          </button>
+          <button data-category="Accessories" class="category-tab px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] bg-transparent text-obsidian border border-hairline hover:border-obsidian whitespace-nowrap transition-colors">
+            Accessories
+          </button>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex items-center space-x-3 self-end md:self-auto">
+          <label for="sort-select" class="font-mono text-[11px] uppercase tracking-[0.14em] text-stone">Sort:</label>
+          <select id="sort-select" class="bg-linen/70 border border-hairline px-3 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-obsidian focus:outline-none focus:border-obsidian cursor-pointer">
+            <option value="featured">Featured Edit</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 pt-12">
+        <!-- Injected dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: INTERACTIVE SHOPPABLE LOOKBOOK                             -->
+  <!-- ===================================================================== -->
+  <section id="lookbook" class="py-20 sm:py-28 bg-linen/55 border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Lookbook Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-stone block mb-3">02 / CAMPAIGN LOOKBOOK</span>
+          <h2 class="font-serif font-light text-4xl sm:text-5xl tracking-[-0.02em]">
+            The Travertine <span class="italic">Studies</span>
+          </h2>
+        </div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ochre">
+          ● CLICK ANY PULSING PIN ON THE SILHOUETTE TO SHOP THE PIECE
+        </p>
+      </div>
+
+      <!-- Interactive Split Editorial Lookbook -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-alabaster">
+        
+        <!-- Left Campaign Spread with Interactive Pins (7 Cols) -->
+        <div class="lg:col-span-7 relative aspect-[4/5] sm:aspect-[16/13] lg:aspect-auto lg:min-h-[680px] bg-linen overflow-hidden border-b lg:border-b-0 lg:border-r border-hairline">
+          <img 
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=85" 
+            onerror="this.onerror=null;this.src='https://placehold.co/1200x1400/EBE7DF/111111?text=CAMPAIGN+LOOK+01';"
+            alt="Atelier Vellum Campaign Look 01" 
+            class="w-full h-full object-cover object-top"
+          />
+          <div class="absolute inset-0 bg-obsidian/10"></div>
+
+          <!-- Hotspot Pin 1: Trench / Outerwear -->
+          <button 
+            data-product-id="1" 
+            style="top: 32%; left: 46%;"
+            aria-label="Shop Vellum Draped Trench Coat"
+            class="lookbook-pin hotspot-pulse active-pin absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian text-alabaster border border-alabaster flex items-center justify-center font-mono text-sm shadow-lg hover:scale-110 transition-transform z-10">
+            +
+          </button>
+
+          <!-- Hotspot Pin 2: Palazzo Trousers -->
+          <button 
+            data-product-id="4" 
+            style="top: 66%; left: 52%;"
+            aria-label="Shop Pleated Travertine Palazzo Trousers"
+            class="lookbook-pin hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian text-alabaster border border-alabaster flex items-center justify-center font-mono text-sm shadow-lg hover:scale-110 transition-transform z-10">
+            +
+          </button>
+
+          <!-- Hotspot Pin 3: Calfskin Tote -->
+          <button 
+            data-product-id="8" 
+            style="top: 56%; left: 31%;"
+            aria-label="Shop Sculpted Saddle Calfskin Atelier Tote"
+            class="lookbook-pin hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian text-alabaster border border-alabaster flex items-center justify-center font-mono text-sm shadow-lg hover:scale-110 transition-transform z-10">
+            +
+          </button>
+
+          <!-- Bottom Caption Tag -->
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-alabaster/90 backdrop-blur-md px-4 py-2.5 border border-hairline">
+            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.15em]">LOOK 01 — MONOLITH DRAPING</span>
+            <span class="font-mono text-[10px] sm:text-[11px] text-stone">3 SHOPPABLE PIECES</span>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Lookbook Product Panel (5 Cols) -->
+        <div id="lookbook-detail-panel" class="lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: THE DESIGNER & HOUSE MANIFESTO                             -->
+  <!-- ===================================================================== -->
+  <section id="house" class="py-20 sm:py-28 bg-alabaster border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Asymmetric Atelier Portrait (5 Cols) -->
+        <div class="lg:col-span-5">
+          <div class="border border-hairline p-3 bg-linen/40">
+            <div class="aspect-[4/5] overflow-hidden bg-linen relative">
+              <img 
+                src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=85" 
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EBE7DF/111111?text=ATELIER+DRAPING+STUDIO';"
+                alt="Creative Director Amara Vance Draping Studio" 
+                class="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
+              />
+            </div>
+            <div class="pt-3 flex justify-between items-center font-mono text-[10px] uppercase tracking-[0.15em] text-stone">
+              <span>FIG. 04 — PATTERN DRAFTING ON FORM</span>
+              <span>ARCHIVE STUDIO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Designer Philosophy & Calligraphic Signature (7 Cols) -->
+        <div class="lg:col-span-7 space-y-8">
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-ochre block">
+            03 / THE HOUSE & CREATIVE DIRECTION
+          </span>
+          <h2 class="font-serif font-light text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-[-0.02em]">
+            “Clothing should inhabit space like <span class="italic">quiet architecture</span>—unhurried, tactile, and built to outlive seasons.”
+          </h2>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 text-sm text-obsidian/85 leading-relaxed">
+            <p>
+              Founded by Creative Director <strong>Amara Vance</strong>, ATELIER VELLUM bridges West African ceremonial textile heritage with Milanese structural tailoring. Every silhouette begins on the wooden dress form using zero-waste geometric draping rather than digital shortcuts.
+            </p>
+            <p>
+              We partner exclusively with family-owned weaving mills and artisanal dye houses, sourcing cold-pressed Tuscan linens, Grade-A Mongolian cashmere, and hand-loomed wild silks traced from raw fiber to final hand-stitched buttonhole.
+            </p>
+          </div>
+
+          <!-- Atelier Pillars Grid -->
+          <div class="grid grid-cols-3 border-y border-hairline py-6 gap-4">
+            <div>
+              <span class="font-mono text-lg sm:text-xl text-obsidian block">100%</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">Natural Biodegradable Fibers</span>
+            </div>
+            <div class="border-l border-hairline pl-4">
+              <span class="font-mono text-lg sm:text-xl text-obsidian block">48 HRS</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">Hand-Finishing Per Coat</span>
+            </div>
+            <div class="border-l border-hairline pl-4">
+              <span class="font-mono text-lg sm:text-xl text-obsidian block">NO. 01–50</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">Numbered Small-Batch Runs</span>
+            </div>
+          </div>
+
+          <!-- Creative Director Signature SVG -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <svg class="w-48 h-14 text-obsidian" viewBox="0 0 240 70" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 52 C28 18, 44 12, 46 46 C47 54, 34 40, 56 35 C72 31, 78 48, 92 38 C105 29, 112 16, 118 45 C122 58, 134 28, 148 39 C160 48, 174 26, 192 36 C204 42, 216 33, 226 31" stroke-linecap="round" />
+                <path d="M26 39 C54 36, 82 34, 114 34" stroke-linecap="round" stroke-width="1" />
+              </svg>
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-stone mt-1">
+                AMARA VANCE — FOUNDER & CREATIVE DIRECTOR
+              </p>
+            </div>
+            <a href="#bespoke" class="inline-flex items-center font-mono text-xs uppercase tracking-[0.15em] border-b border-obsidian pb-1.5 hover:text-ochre hover:border-ochre transition-colors self-start sm:self-end">
+              Book Private Salon Consultation →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: BESPOKE & MADE-TO-MEASURE SALON (OBSIDIAN DARK MODE)       -->
+  <!-- ===================================================================== -->
+  <section id="bespoke" class="py-20 sm:py-28 bg-obsidian text-alabaster border-b border-alabaster/15">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Salon Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between pb-12 border-b border-alabaster/15 gap-6">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-ochre block mb-3">
+            04 / PRIVATE COUTURE & MADE-TO-MEASURE SALON
+          </span>
+          <h2 class="font-serif font-light text-4xl sm:text-5xl lg:text-6xl tracking-[-0.02em]">
+            Commission <span class="italic">Bespoke</span>
+          </h2>
+        </div>
+        <p class="text-sm text-alabaster/70 max-w-md leading-relaxed">
+          Constructed exclusively to your anatomical blueprint. Configure your base silhouette, tactile textile, and measurements below to initiate your private atelier dossier.
+        </p>
+      </div>
+
+      <!-- 4-Step Bespoke Configurator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-12">
+        
+        <!-- Left Interactive Steps (8 Cols) -->
+        <div class="lg:col-span-8 space-y-10">
+          
+          <!-- STEP 1: Base Silhouette -->
+          <div class="border border-alabaster/15 p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs uppercase tracking-[0.18em] text-ochre">STEP 01 — SELECT BASE SILHOUETTE</span>
+              <span class="font-mono text-[11px] text-alabaster/50">REQUIRED</span>
+            </div>
+            <div id="bespoke-silhouettes" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button type="button" data-silhouette="Structured Double-Breasted Suit" data-price="1450" class="bespoke-silhouette-btn text-left p-5 border border-ochre bg-alabaster/5 transition-all">
+                <div class="flex justify-between items-start mb-2">
+                  <span class="font-serif text-xl">Structured Double-Breasted Suit</span>
+                  <span class="bespoke-price font-mono text-xs text-ochre" data-usd="1450">$1,450</span>
+                </div>
+                <p class="text-xs text-alabaster/65">Full-canvas horsehair chest construction with hand-padded lapels.</p>
+              </button>
+
+              <button type="button" data-silhouette="Draped Silk Evening Gown" data-price="1850" class="bespoke-silhouette-btn text-left p-5 border border-alabaster/15 hover:border-alabaster/50 transition-all">
+                <div class="flex justify-between items-start mb-2">
+                  <span class="font-serif text-xl">Draped Silk Evening Gown</span>
+                  <span class="bespoke-price font-mono text-xs text-ochre" data-usd="1850">$1,850</span>
+                </div>
+                <p class="text-xs text-alabaster/65">Bias-cut floor silhouette with sculptural asymmetric shoulder pleating.</p>
+              </button>
+
+              <button type="button" data-silhouette="Custom Ceremonial Tunic / Agbada" data-price="1680" class="bespoke-silhouette-btn text-left p-5 border border-alabaster/15 hover:border-alabaster/50 transition-all">
+                <div class="flex justify-between items-start mb-2">
+                  <span class="font-serif text-xl">Custom Ceremonial Tunic / Agbada</span>
+                  <span class="bespoke-price font-mono text-xs text-ochre" data-usd="1680">$1,680</span>
+                </div>
+                <p class="text-xs text-alabaster/65">Three-piece architectural ensemble with tonal hand-embroidery.</p>
+              </button>
+
+              <button type="button" data-silhouette="Architectural Raw-Linen Trench" data-price="1320" class="bespoke-silhouette-btn text-left p-5 border border-alabaster/15 hover:border-alabaster/50 transition-all">
+                <div class="flex justify-between items-start mb-2">
+                  <span class="font-serif text-xl">Architectural Raw-Linen Trench</span>
+                  <span class="bespoke-price font-mono text-xs text-ochre" data-usd="1320">$1,320</span>
+                </div>
+                <p class="text-xs text-alabaster/65">Storm-flap overcoat with horn buttons and custom monogrammed lining.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Fabric & Color Swatch -->
+          <div class="border border-alabaster/15 p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs uppercase tracking-[0.18em] text-ochre">STEP 02 — TACTILE FABRIC & DYE SWATCH</span>
+              <span id="selected-fabric-label" class="font-mono text-[11px] text-alabaster/80">Raw Tuscan Linen — Alabaster</span>
+            </div>
+            <div id="bespoke-fabrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <button type="button" data-fabric="Raw Tuscan Linen — Alabaster" class="bespoke-fabric-btn p-4 border border-ochre bg-alabaster/5 text-left flex items-center space-x-3 transition-all">
+                <span class="w-8 h-8 rounded-full bg-[#EDE9E0] border border-alabaster/40 shrink-0"></span>
+                <div>
+                  <span class="block text-xs font-medium">Raw Tuscan Linen</span>
+                  <span class="font-mono text-[10px] text-alabaster/60 uppercase">Alabaster • 340 GSM</span>
+                </div>
+              </button>
+
+              <button type="button" data-fabric="Heavy Mulberry Silk — Ochre" class="bespoke-fabric-btn p-4 border border-alabaster/15 hover:border-alabaster/50 text-left flex items-center space-x-3 transition-all">
+                <span class="w-8 h-8 rounded-full bg-[#A67C52] border border-alabaster/40 shrink-0"></span>
+                <div>
+                  <span class="block text-xs font-medium">Heavy Mulberry Silk</span>
+                  <span class="font-mono text-[10px] text-alabaster/60 uppercase">Burnished Ochre</span>
+                </div>
+              </button>
+
+              <button type="button" data-fabric="Virgin Merino Wool — Obsidian" class="bespoke-fabric-btn p-4 border border-alabaster/15 hover:border-alabaster/50 text-left flex items-center space-x-3 transition-all">
+                <span class="w-8 h-8 rounded-full bg-[#1C1C1C] border border-alabaster/40 shrink-0"></span>
+                <div>
+                  <span class="block text-xs font-medium">Virgin Merino Wool</span>
+                  <span class="font-mono text-[10px] text-alabaster/60 uppercase">Obsidian • Super 150s</span>
+                </div>
+              </button>
+
+              <button type="button" data-fabric="Hand-Woven Silk Blend — Espresso" class="bespoke-fabric-btn p-4 border border-alabaster/15 hover:border-alabaster/50 text-left flex items-center space-x-3 transition-all">
+                <span class="w-8 h-8 rounded-full bg-[#3A2C24] border border-alabaster/40 shrink-0"></span>
+                <div>
+                  <span class="block text-xs font-medium">Hand-Woven Silk</span>
+                  <span class="font-mono text-[10px] text-alabaster/60 uppercase">Deep Espresso</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Anatomical Measurements -->
+          <div class="border border-alabaster/15 p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <span class="font-mono text-xs uppercase tracking-[0.18em] text-ochre">STEP 03 — ANATOMICAL MEASUREMENTS</span>
+              <div class="inline-flex border border-alabaster/25 font-mono text-[11px]">
+                <button type="button" id="bespoke-unit-cm" class="px-3 py-1 bg-alabaster text-obsidian">CM</button>
+                <button type="button" id="bespoke-unit-in" class="px-3 py-1 text-alabaster/70 hover:text-alabaster">IN</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/60 mb-2">Chest (<span class="unit-label">CM</span>)</label>
+                <input type="number" id="m-chest" placeholder="98" class="w-full bg-transparent border-b border-alabaster/30 py-2 font-mono text-sm text-alabaster focus:outline-none focus:border-ochre" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/60 mb-2">Waist (<span class="unit-label">CM</span>)</label>
+                <input type="number" id="m-waist" placeholder="80" class="w-full bg-transparent border-b border-alabaster/30 py-2 font-mono text-sm text-alabaster focus:outline-none focus:border-ochre" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/60 mb-2">Hips (<span class="unit-label">CM</span>)</label>
+                <input type="number" id="m-hips" placeholder="96" class="w-full bg-transparent border-b border-alabaster/30 py-2 font-mono text-sm text-alabaster focus:outline-none focus:border-ochre" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/60 mb-2">Shoulder (<span class="unit-label">CM</span>)</label>
+                <input type="number" id="m-shoulder" placeholder="45" class="w-full bg-transparent border-b border-alabaster/30 py-2 font-mono text-sm text-alabaster focus:outline-none focus:border-ochre" />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/60 mb-2">Length (<span class="unit-label">CM</span>)</label>
+                <input type="number" id="m-length" placeholder="118" class="w-full bg-transparent border-b border-alabaster/30 py-2 font-mono text-sm text-alabaster focus:outline-none focus:border-ochre" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: Fitting Appointment & Client Details -->
+          <form id="bespoke-form" class="border border-alabaster/15 p-6 sm:p-8 space-y-6">
+            <span class="font-mono text-xs uppercase tracking-[0.18em] text-ochre block">STEP 04 — PRIVATE FITTING & CONSULTATION</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div>
+                <label for="bespoke-name" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/60 mb-2">Client Full Name *</label>
+                <input type="text" id="bespoke-name" required placeholder="e.g. Elena Rostova" class="w-full bg-transparent border-b border-alabaster/30 py-2 text-sm text-alabaster focus:outline-none focus:border-ochre" />
+              </div>
+              <div>
+                <label for="bespoke-email" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/60 mb-2">Private Email *</label>
+                <input type="email" id="bespoke-email" required placeholder="client@domain.com" class="w-full bg-transparent border-b border-alabaster/30 py-2 text-sm text-alabaster focus:outline-none focus:border-ochre" />
+              </div>
+              <div>
+                <label for="bespoke-mode" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/60 mb-2">Consultation Format</label>
+                <select id="bespoke-mode" class="w-full bg-obsidian border-b border-alabaster/30 py-2 text-sm text-alabaster focus:outline-none focus:border-ochre">
+                  <option value="Virtual Master Tailor Video">Virtual Master Tailor Video</option>
+                  <option value="In-Atelier Private Salon (Lagos)">In-Atelier Salon (Victoria Island, Lagos)</option>
+                  <option value="In-Atelier Private Salon (Milan)">In-Atelier Salon (Via Brera, Milan)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <p class="font-mono text-[11px] text-alabaster/55">
+                ESTIMATED PRODUCTION LEAD TIME: 3–4 WEEKS • INCLUDES 2 MUSLIN FITTINGS
+              </p>
+              <button type="submit" class="btn-editorial btn-editorial-light border border-ochre bg-ochre text-obsidian px-8 py-4 font-mono text-xs uppercase tracking-[0.16em] font-medium">
+                Request Bespoke Dossier
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Live Commission Dossier Summary (4 Cols) -->
+        <div class="lg:col-span-4">
+          <div class="sticky top-28 border border-alabaster/20 bg-alabaster/[0.03] p-6 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between border-b border-alabaster/15 pb-4">
+              <span class="font-mono text-xs uppercase tracking-[0.18em]">COMMISSION DOSSIER</span>
+              <span class="font-mono text-[11px] text-ochre">ATELIER VELLUM</span>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/50 block">SELECTED SILHOUETTE</span>
+                <p id="summary-silhouette" class="font-serif text-2xl mt-1">Structured Double-Breasted Suit</p>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/50 block">TEXTILE & DYE</span>
+                <p id="summary-fabric" class="text-alabaster/90 mt-1">Raw Tuscan Linen — Alabaster</p>
+              </div>
+              <div class="border-t border-alabaster/15 pt-4 flex justify-between items-baseline">
+                <span class="font-mono text-xs uppercase tracking-[0.14em] text-alabaster/70">ESTIMATED COMMISSION</span>
+                <span id="summary-price" class="font-mono text-xl text-ochre">$1,450</span>
+              </div>
+            </div>
+
+            <div class="bg-obsidian/80 border border-alabaster/10 p-4 font-mono text-[11px] text-alabaster/65 leading-relaxed">
+              Every bespoke commission includes complimentary physical fabric swatch dispatch via DHL Express prior to final cutting.
+            </div>
+
+            <!-- Dynamic Confirmation Box (Hidden until submitted) -->
+            <div id="bespoke-confirmation" class="hidden border border-ochre bg-ochre/15 p-5 space-y-2">
+              <p class="font-mono text-xs uppercase tracking-[0.16em] text-ochre">✓ DOSSIER REGISTERED</p>
+              <p id="bespoke-confirmation-text" class="text-xs text-alabaster/90 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 6: PRESS & RUNWAY RECOGNITION                                 -->
+  <!-- ===================================================================== -->
+  <section class="py-16 sm:py-24 bg-alabaster border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 text-center">
+      <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-stone block mb-8">
+        05 / CRITICAL ACCLAIM & PRESS ARCHIVE
+      </span>
+
+      <!-- Featured Critic Pull-Quote -->
+      <blockquote id="press-quote" class="font-serif italic font-light text-2xl sm:text-4xl lg:text-[42px] leading-[1.2] text-obsidian max-w-4xl mx-auto min-h-[110px] flex items-center justify-center transition-opacity duration-300">
+        “Atelier Vellum commands silence on the runway—turning raw, unbleached linen and liquid silk into sculptural armor for the modern minimalist.”
+      </blockquote>
+
+      <!-- Interactive Publication Tabs -->
+      <div id="press-tabs" class="mt-10 pt-8 border-t border-hairline flex flex-wrap items-center justify-center gap-6 sm:gap-12">
+        <button data-press="vogue" class="press-tab font-serif text-xl sm:text-2xl tracking-[0.14em] text-obsidian border-b border-obsidian pb-1 transition-all">
+          VOGUE
+        </button>
+        <button data-press="gq" class="press-tab font-serif text-xl sm:text-2xl tracking-[0.14em] text-stone hover:text-obsidian pb-1 transition-all">
+          GQ
+        </button>
+        <button data-press="bof" class="press-tab font-serif text-xl sm:text-2xl tracking-[0.14em] text-stone hover:text-obsidian pb-1 transition-all">
+          BUSINESS OF FASHION
+        </button>
+        <button data-press="elle" class="press-tab font-serif text-xl sm:text-2xl tracking-[0.14em] text-stone hover:text-obsidian pb-1 transition-all">
+          ELLE
+        </button>
+        <button data-press="hypebeast" class="press-tab font-serif text-xl sm:text-2xl tracking-[0.14em] text-stone hover:text-obsidian pb-1 transition-all">
+          HYPEBEAST
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 7: ARCHITECTURAL FOOTER                                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian text-alabaster pt-20 pb-10 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Top Grid: Private Client List + 3 Navigation Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-alabaster/15">
+        
+        <!-- Private Client List (5 Cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-ochre block">PRIVATE CLIENT LIST</span>
+          <h3 class="font-serif font-light text-3xl sm:text-4xl">
+            Receive private drop invitations & <span class="italic">salon previews</span>.
+          </h3>
+          <form id="newsletter-form" class="flex items-stretch border-b border-alabaster/40 focus-within:border-ochre pb-2 pt-2">
+            <label for="newsletter-email" class="sr-only">Email Address</label>
+            <input 
+              type="email" 
+              id="newsletter-email" 
+              required 
+              placeholder="Enter your email address" 
+              class="w-full bg-transparent text-sm text-alabaster placeholder:text-alabaster/40 focus:outline-none pr-4"
+            />
+            <button type="submit" class="font-mono text-xs uppercase tracking-[0.16em] text-ochre hover:text-alabaster transition-colors shrink-0">
+              Subscribe →
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="hidden font-mono text-[11px] text-ochre">
+            ✓ Welcome to the Private Client Registry. Your invitation code has been dispatched.
+          </p>
+        </div>
+
+        <!-- 3 Link Columns (7 Cols) -->
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 lg:pl-12">
+          <div>
+            <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-alabaster/50 mb-5">Client Services</h4>
+            <ul class="space-y-3 text-sm text-alabaster/80">
+              <li><button type="button" id="footer-size-guide-btn" class="hover:text-ochre transition-colors">Size & Fit Chart</button></li>
+              <li><a href="#bespoke" class="hover:text-ochre transition-colors">Bespoke Appointments</a></li>
+              <li><a href="#collections" class="hover:text-ochre transition-colors">Worldwide Express Shipping</a></li>
+              <li><a href="#collections" class="hover:text-ochre transition-colors">Garment Care & Preservation</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-alabaster/50 mb-5">The House</h4>
+            <ul class="space-y-3 text-sm text-alabaster/80">
+              <li><a href="#house" class="hover:text-ochre transition-colors">Creative Direction</a></li>
+              <li><a href="#house" class="hover:text-ochre transition-colors">Ethical Textile Mills</a></li>
+              <li><a href="#lookbook" class="hover:text-ochre transition-colors">Campaign Archives</a></li>
+              <li><a href="#bespoke" class="hover:text-ochre transition-colors">Lagos & Milan Salons</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-2 sm:col-span-1">
+            <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-alabaster/50 mb-5">Concierge & Social</h4>
+            <ul class="space-y-3 text-sm text-alabaster/80">
+              <li><a href="#bespoke" class="hover:text-ochre transition-colors">WhatsApp Private Client</a></li>
+              <li><a href="#lookbook" class="hover:text-ochre transition-colors">Instagram @ateliervellum</a></li>
+              <li><a href="#lookbook" class="hover:text-ochre transition-colors">Editorial Runway Film</a></li>
+              <li><span class="font-mono text-xs text-alabaster/50">concierge@ateliervellum.com</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edge-to-Edge Oversized Brand Wordmark -->
+      <div class="pt-10 pb-6 select-none">
+        <div class="font-serif font-light text-[11.5vw] leading-[0.88] tracking-[0.06em] uppercase text-center text-alabaster/95 whitespace-nowrap">
+          ATELIER VELLUM
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Line -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 border-t border-alabaster/10 font-mono text-[10px] uppercase tracking-[0.16em] text-alabaster/45">
+        <span>© 2026 ATELIER VELLUM HOUSE OF COUTURE. ALL RIGHTS RESERVED.</span>
+        <span>CRAFTED IN LIMITED NUMBERED EDITIONS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY 1: FULL-WIDTH FROSTED SEARCH OVERLAY                          -->
+  <!-- ===================================================================== -->
+  <div id="search-overlay" class="fixed inset-0 z-50 hidden bg-alabaster/95 backdrop-blur-xl transition-opacity">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 h-full flex flex-col">
+      <div class="flex items-center justify-between border-b border-hairline pb-5">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-stone">ARCHIVE SEARCH</span>
+        <button id="search-close-btn" class="font-mono text-xs uppercase tracking-[0.16em] hover:text-ochre p-2">CLOSE [ESC]</button>
+      </div>
+      
+      <div class="py-8 border-b border-obsidian">
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Search silhouettes, raw silk, cashmere, trench..." 
+          class="w-full bg-transparent font-serif text-3xl sm:text-5xl text-obsidian placeholder:text-stone/50 focus:outline-none"
+        />
+      </div>
+
+      <div id="search-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-8 overflow-y-auto flex-1">
+        <!-- Live filtered results injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY 2: PRODUCT DETAIL VIEW (PDP) MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="pdp-modal" class="fixed inset-0 z-50 hidden bg-obsidian/70 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-screen flex items-center justify-center p-0 sm:p-6 lg:p-10">
+      <div class="bg-alabaster text-obsidian w-full max-w-6xl border border-hairline shadow-2xl relative overflow-hidden">
+        
+        <!-- Top Modal Bar -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-hairline bg-linen/50">
+          <span id="pdp-modal-sku" class="font-mono text-[11px] uppercase tracking-[0.16em] text-stone">SKU: AV-001</span>
+          <button id="pdp-close-btn" class="font-mono text-xs uppercase tracking-[0.16em] hover:text-ochre px-2 py-1">
+            CLOSE ✕
+          </button>
+        </div>
+
+        <!-- PDP Main Split Content -->
+        <div id="pdp-content" class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY 3: SIZE & MEASUREMENT CHART MODAL (CM / IN TOGGLE)            -->
+  <!-- ===================================================================== -->
+  <div id="size-guide-modal" class="fixed inset-0 z-50 hidden bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-alabaster text-obsidian w-full max-w-2xl border border-hairline p-6 sm:p-10 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-hairline pb-4 mb-6">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-stone block">ATELIER STANDARDS</span>
+          <h3 class="font-serif text-3xl">Garment Size & Fit Guide</h3>
+        </div>
+        <button id="size-guide-close-btn" class="font-mono text-xs uppercase tracking-[0.16em] hover:text-ochre">CLOSE ✕</button>
+      </div>
+
+      <div class="flex items-center justify-between mb-6">
+        <p class="text-xs text-stone">Relaxed architectural tailoring. Select your standard international size.</p>
+        <div class="inline-flex border border-obsidian font-mono text-[11px]">
+          <button type="button" id="sg-unit-cm" class="px-3 py-1 bg-obsidian text-alabaster">CM</button>
+          <button type="button" id="sg-unit-in" class="px-3 py-1 text-obsidian">IN</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-hairline">
+        <table class="w-full text-left font-mono text-xs">
+          <thead class="bg-linen border-b border-hairline">
+            <tr>
+              <th class="p-3.5">SIZE</th>
+              <th class="p-3.5">CHEST (<span class="sg-unit-label">CM</span>)</th>
+              <th class="p-3.5">WAIST (<span class="sg-unit-label">CM</span>)</th>
+              <th class="p-3.5">HIPS (<span class="sg-unit-label">CM</span>)</th>
+              <th class="p-3.5">SHOULDER (<span class="sg-unit-label">CM</span>)</th>
+            </tr>
+          </thead>
+          <tbody id="size-guide-tbody" class="divide-y divide-hairline">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY 4: SLIDE-OVER SHOPPING BAG DRAWER                             -->
+  <!-- ===================================================================== -->
+  <div id="bag-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-obsidian/60 backdrop-blur-xs transition-opacity">
+    <aside id="bag-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-alabaster text-obsidian border-l border-hairline flex flex-col shadow-2xl">
+      
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-hairline flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.18em]">SHOPPING BAG</span>
+          <span id="drawer-bag-count" class="font-mono text-xs text-stone ml-2">(0)</span>
+        </div>
+        <button id="bag-close-btn" class="font-mono text-xs uppercase tracking-[0.16em] hover:text-ochre">CLOSE ✕</button>
+      </div>
+
+      <!-- Complimentary Shipping Progress Bar -->
+      <div class="px-6 py-3.5 bg-linen/70 border-b border-hairline">
+        <p id="shipping-progress-text" class="font-mono text-[11px] uppercase tracking-[0.12em] text-obsidian mb-2">
+          Add $800 more for complimentary DHL Express worldwide shipping.
+        </p>
+        <div class="w-full h-1 bg-hairline overflow-hidden">
+          <div id="shipping-progress-bar" class="h-full bg-obsidian transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Bag Items List -->
+      <div id="bag-items-container" class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+        <!-- Dynamically rendered items -->
+      </div>
+
+      <!-- Drawer Footer: Gift Note + Subtotal + Checkout -->
+      <div id="bag-footer" class="border-t border-hairline p-6 bg-linen/40 space-y-4">
+        <div>
+          <label for="gift-note" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone mb-1.5">
+            Atelier Gift Packaging & Handwritten Note (Optional)
+          </label>
+          <input type="text" id="gift-note" placeholder="Enter bespoke ribbon card message..." class="w-full bg-alabaster border border-hairline px-3 py-2 text-xs focus:outline-none focus:border-obsidian" />
+        </div>
+
+        <div class="flex justify-between items-baseline pt-2">
+          <span class="font-mono text-xs uppercase tracking-[0.16em] text-stone">SUBTOTAL</span>
+          <span id="bag-subtotal" class="font-mono text-lg text-obsidian">$0</span>
+        </div>
+
+        <button id="checkout-trigger-btn" class="w-full btn-editorial border border-obsidian bg-obsidian text-alabaster py-4 font-mono text-xs uppercase tracking-[0.18em] disabled:opacity-40">
+          Proceed to Private Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY 5: SLIDE-OVER WISHLIST DRAWER                                 -->
+  <!-- ===================================================================== -->
+  <div id="wishlist-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-obsidian/60 backdrop-blur-xs">
+    <aside class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-alabaster text-obsidian border-l border-hairline flex flex-col shadow-2xl">
+      <div class="px-6 py-5 border-b border-hairline flex items-center justify-between">
+        <span class="font-mono text-xs uppercase tracking-[0.18em]">SAVED WARDROBE</span>
+        <button id="wishlist-close-btn" class="font-mono text-xs uppercase tracking-[0.16em] hover:text-ochre">CLOSE ✕</button>
+      </div>
+      <div id="wishlist-items-container" class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+        <!-- Dynamically rendered saved items -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY 6: CHECKOUT CONFIRMATION MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-obsidian/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-alabaster text-obsidian w-full max-w-lg border border-hairline p-8 sm:p-10 shadow-2xl space-y-6">
+      <div class="flex justify-between items-start border-b border-hairline pb-4">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ochre block">PRIVATE CLIENT ORDER</span>
+          <h3 class="font-serif text-3xl mt-1">Complete Acquisition</h3>
+        </div>
+        <button id="checkout-close-btn" class="font-mono text-xs uppercase tracking-[0.16em] hover:text-ochre">✕</button>
+      </div>
+
+      <form id="checkout-confirm-form" class="space-y-4">
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone mb-1">Recipient Name *</label>
+          <input type="text" id="checkout-name" required placeholder="Full Name" class="w-full bg-transparent border-b border-obsidian/40 py-2 text-sm focus:outline-none focus:border-obsidian" />
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone mb-1">Delivery Destination *</label>
+          <input type="text" id="checkout-address" required placeholder="Street Address, City, Country" class="w-full bg-transparent border-b border-obsidian/40 py-2 text-sm focus:outline-none focus:border-obsidian" />
+        </div>
+        <div class="bg-linen p-4 border border-hairline flex justify-between items-center font-mono text-xs">
+          <span>TOTAL DUE (INSURED COURIER)</span>
+          <span id="checkout-final-total" class="text-base font-medium">$0</span>
+        </div>
+        <button type="submit" class="w-full btn-editorial border border-obsidian bg-obsidian text-alabaster py-4 font-mono text-xs uppercase tracking-[0.18em]">
+          Authorize Order
+        </button>
+      </form>
+
+      <div id="checkout-success-box" class="hidden border border-ochre bg-linen p-6 space-y-3 text-center">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-ochre block">✓ ORDER CONFIRMED</span>
+        <h4 class="font-serif text-2xl">Thank you for your acquisition.</h4>
+        <p id="checkout-order-ref" class="font-mono text-xs text-obsidian bg-alabaster py-2 border border-hairline"></p>
+        <p class="text-xs text-stone leading-relaxed">
+          Your numbered garment certificate and DHL Express air waybill have been prepared by our atelier concierge.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Editorial Toast Notification -->
+  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-500 ease-editorial bg-obsidian text-alabaster border border-alabaster/20 px-5 py-3.5 shadow-xl flex items-center space-x-3">
+    <span class="w-2 h-2 rounded-full bg-ochre"></span>
+    <span id="toast-message" class="font-mono text-[11px] uppercase tracking-[0.14em]">Added to Bag</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & INTERACTIVE STATE                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * ATELIER VELLUM — Core Storefront State & Catalog Data
+     */
+    const CURRENCIES = {
+      USD: { symbol: '$', rate: 1, decimals: 0 },
+      NGN: { symbol: '₦', rate: 1580, decimals: 0 },
+      EUR: { symbol: '€', rate: 0.92, decimals: 0 },
+      GBP: { symbol: '£', rate: 0.79, decimals: 0 }
+    };
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "Vellum Draped Trench Coat",
+        category: "Outerwear",
+        priceUSD: 890,
+        fabric: "100% Heavyweight Tuscan Linen",
+        sku: "AV-04-001",
+        badge: "BESPOKE AVAILABLE",
+        badgeTone: "ochre",
+        modelNote: "Model is 5'11\" (180cm) wearing Size M",
+        description: "Cut from cold-pressed 360 GSM Tuscan flax linen, this unlined architectural trench features dropped raglan shoulders, a storm-shield back yoke, and hand-turned horn buttons.",
+        provenance: "Woven in Biella, Italy from long-staple European flax. Hand-finished in our Lagos & Milan ateliers.",
+        care: "Dry clean only using eco-friendly hydrocarbon solvents. Steam gently on reverse side.",
+        colors: [
+          { name: "Warm Alabaster", hex: "#EAE5DA" },
+          { name: "Raw Sand", hex: "#C8B89D" }
+        ],
+        sizes: ["XS", "S", "M", "L", "XL"],
+        primaryImg: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85",
+        secondaryImg: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=85",
+        pairsWith: [4, 8]
+      },
+      {
+        id: 2,
+        title: "Sculpted Mulberry Silk Column Dress",
+        category: "Dresses & Silks",
+        priceUSD: 740,
+        fabric: "100% Organic Mulberry Silk",
+        sku: "AV-04-002",
+        badge: "LOW STOCK",
+        badgeTone: "carmine",
+        modelNote: "Model is 5'10\" (178cm) wearing Size S",
+        description: "Bias-draped fluid column silhouette engineered with an asymmetric collarbone fold and concealed side-seam closure for effortless evening movement.",
+        provenance: "22-momme organic mulberry silk dyed with botanical mineral pigments.",
+        care: "Specialist silk dry clean only. Store hung on padded linen hangers away from direct sunlight.",
+        colors: [
+          { name: "Burnished Ochre", hex: "#A67C52" },
+          { name: "Obsidian Ink", hex: "#181818" }
+        ],
+        sizes: ["XS", "S", "M", "L"],
+        primaryImg: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85",
+        secondaryImg: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+        pairsWith: [8, 1]
+      },
+      {
+        id: 3,
+        title: "Architectural Double-Breasted Blazer",
+        category: "Tailoring",
+        priceUSD: 680,
+        fabric: "85% Virgin Wool, 15% Silk",
+        sku: "AV-04-003",
+        badge: "BESPOKE AVAILABLE",
+        badgeTone: "ochre",
+        modelNote: "Model is 6'0\" (183cm) wearing Size M",
+        description: "Sharp-shouldered double-breasted jacket constructed with floating canvas chest structure, peak lapels, and sculptural waist suppression.",
+        provenance: "Super 130s virgin merino wool blended with raw tussah silk for subtle matte luster.",
+        care: "Brush gently with a natural boar-bristle garment brush after wear; specialist dry clean.",
+        colors: [
+          { name: "Obsidian Black", hex: "#141414" },
+          { name: "Travertine Grey", hex: "#9E9A92" }
+        ],
+        sizes: ["XS", "S", "M", "L", "XL"],
+        primaryImg: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=85",
+        secondaryImg: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85",
+        pairsWith: [4, 6]
+      },
+      {
+        id: 4,
+        title: "Pleated Travertine Palazzo Trousers",
+        category: "Tailoring",
+        priceUSD: 460,
+        fabric: "100% Cold-Pressed Linen",
+        sku: "AV-04-004",
+        badge: "",
+        badgeTone: "",
+        modelNote: "Model is 5'11\" (180cm) wearing Size S",
+        description: "High-waisted wide-leg trousers anchored by deep double front pleats, extended waist tab, and full-length architectural drape.",
+        provenance: "Cold-pressed heavy linen calendered for a crisp, sculptural fall.",
+        care: "Cold hand wash or delicate dry clean. Press with high steam while slightly damp.",
+        colors: [
+          { name: "Raw Travertine", hex: "#DFD9CE" },
+          { name: "Espresso", hex: "#382C25" }
+        ],
+        sizes: ["XS", "S", "M", "L", "XL"],
+        primaryImg: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+        secondaryImg: "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=900&q=85",
+        pairsWith: [1, 3]
+      },
+      {
+        id: 5,
+        title: "Obsidian Ceremonial Tunic & Sash",
+        category: "Outerwear",
+        priceUSD: 950,
+        fabric: "Hand-Woven Silk & Cotton Blend",
+        sku: "AV-04-005",
+        badge: "LIMITED EDITION",
+        badgeTone: "carmine",
+        modelNote: "Model is 6'1\" (185cm) wearing Size L",
+        description: "A contemporary reinterpretation of ceremonial West African tailoring—featuring tonal geometric hand-embroidery along the placket and a detachable waist sash.",
+        provenance: "Loom-woven in narrow strips by master artisans and joined with invisible ladder stitching.",
+        care: "Specialist couture dry clean only. Store folded in archival acid-free tissue.",
+        colors: [
+          { name: "Obsidian Black", hex: "#111111" },
+          { name: "Ivory Loom", hex: "#F2EFE9" }
+        ],
+        sizes: ["S", "M", "L", "XL"],
+        primaryImg: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=85",
+        secondaryImg: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85",
+        pairsWith: [4, 8]
+      },
+      {
+        id: 6,
+        title: "Raw Cashmere Funnel-Neck Knit",
+        category: "Essentials",
+        priceUSD: 520,
+        fabric: "100% Grade-A Mongolian Cashmere",
+        sku: "AV-04-006",
+        badge: "",
+        badgeTone: "",
+        modelNote: "Model is 5'10\" (178cm) wearing Size S",
+        description: "7-gauge ribbed architectural knit with an elongated funnel collar, saddle sleeves, and side-slit hem designed for effortless layering.",
+        provenance: "Undyed, unbleached Grade-A cashmere combed ethically in Inner Mongolia.",
+        care: "Hand wash cold with pH-neutral wool wash; reshape and dry flat on towel.",
+        colors: [
+          { name: "Undyed Oatmeal", hex: "#DDD5C7" },
+          { name: "Warm Charcoal", hex: "#3D3B38" }
+        ],
+        sizes: ["XS", "S", "M", "L", "XL"],
+        primaryImg: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",
+        secondaryImg: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=85",
+        pairsWith: [4, 3]
+      },
+      {
+        id: 7,
+        title: "Asymmetric Draped Evening Gown",
+        category: "Dresses & Silks",
+        priceUSD: 1280,
+        fabric: "Fluid Silk Charmeuse",
+        sku: "AV-04-007",
+        badge: "LIMITED EDITION",
+        badgeTone: "carmine",
+        modelNote: "Model is 5'11\" (180cm) wearing Size S",
+        description: "Floor-sweeping evening gown sculpted directly on the mannequin with a single sculptural shoulder wrap and sweeping open-back train.",
+        provenance: "Heavyweight 30-momme silk charmeuse milled in Como, Italy.",
+        care: "Couture dry clean only.",
+        colors: [
+          { name: "Alabaster Pearl", hex: "#F4F1EA" },
+          { name: "Deep Carmine", hex: "#8B1E1E" }
+        ],
+        sizes: ["XS", "S", "M", "L"],
+        primaryImg: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85",
+        secondaryImg: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85",
+        pairsWith: [8]
+      },
+      {
+        id: 8,
+        title: "Sculpted Saddle Calfskin Atelier Tote",
+        category: "Accessories",
+        priceUSD: 790,
+        fabric: "Full-Grain Vegetable-Tanned Leather",
+        sku: "AV-04-008",
+        badge: "LOW STOCK",
+        badgeTone: "carmine",
+        modelNote: "Dimensions: 38cm W × 30cm H × 14cm D",
+        description: "Architectural gusseted tote hand-stitched using traditional saddle techniques, finished with brushed brass hardware and raw suede interior lining.",
+        provenance: "Vegetable-tanned Tuscan full-grain calfskin that develops a rich patina over decades.",
+        care: "Condition sparingly with neutral beeswax balm; store inside dust bag.",
+        colors: [
+          { name: "Saddle Ochre", hex: "#9E6B3B" },
+          { name: "Obsidian Calf", hex: "#161616" }
+        ],
+        sizes: ["ONE SIZE"],
+        primaryImg: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85",
+        secondaryImg: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85",
+        pairsWith: [1, 2]
+      }
+    ];
+
+    const PRESS_QUOTES = {
+      vogue: "“Atelier Vellum commands silence on the runway—turning raw, unbleached linen and liquid silk into sculptural armor for the modern minimalist.”",
+      gq: "“Amara Vance’s double-breasted tailoring and ceremonial tunics represent the sharpest intersection of architectural rigor and effortless drape this season.”",
+      bof: "“By anchoring small-batch artisanal production with a bespoke digital salon, Atelier Vellum sets a new blueprint for modern independent luxury.”",
+      elle: "“Every garment feels like a collectible gallery piece—tactile, deeply considered, and engineered to move like water.”",
+      hypebeast: "“Stripping away loud logos in favor of 360 GSM Tuscan linens and hand-loomed silks, Atelier Vellum proves quiet craft speaks loudest.”"
+    };
+
+    const SIZE_CHART_CM = [
+      { size: "XS", chest: "84–88", waist: "66–70", hips: "90–94", shoulder: "41" },
+      { size: "S",  chest: "89–93", waist: "71–75", hips: "95–99", shoulder: "43" },
+      { size: "M",  chest: "94–98", waist: "76–80", hips: "100–104", shoulder: "45" },
+      { size: "L",  chest: "99–104", waist: "81–86", hips: "105–110", shoulder: "47" },
+      { size: "XL", chest: "105–110", waist: "87–92", hips: "111–116", shoulder: "49" }
+    ];
+
+    const SIZE_CHART_IN = [
+      { size: "XS", chest: "33–34.5", waist: "26–27.5", hips: "35.5–37", shoulder: "16.1" },
+      { size: "S",  chest: "35–36.5", waist: "28–29.5", hips: "37.5–39", shoulder: "16.9" },
+      { size: "M",  chest: "37–38.5", waist: "30–31.5", hips: "39.5–41", shoulder: "17.7" },
+      { size: "L",  chest: "39–41", waist: "32–33.8", hips: "41.3–43.3", shoulder: "18.5" },
+      { size: "XL", chest: "41.3–43.3", waist: "34.2–36.2", hips: "43.7–45.6", shoulder: "19.3" }
+    ];
+
+    // Application Reactive State
+    let state = {
+      currency: 'USD',
+      activeCategory: 'All',
+      sortBy: 'featured',
+      bag: [], // { productId, size, color, qty }
+      wishlist: [2], // pre-seed 1 item for immediate discovery or start empty
+      activeLookbookProductId: 1,
+      bespoke: {
+        silhouette: 'Structured Double-Breasted Suit',
+        priceUSD: 1450,
+        fabric: 'Raw Tuscan Linen — Alabaster',
+        unit: 'CM'
+      },
+      sizeGuideUnit: 'CM'
+    };
+
+    /**
+     * Format USD price into active selected currency
+     */
+    function formatPrice(usdAmount) {
+      const curr = CURRENCIES[state.currency];
+      const converted = Math.round(usdAmount * curr.rate);
+      return `${curr.symbol}${converted.toLocaleString()}`;
+    }
+
+    /**
+     * Trigger subtle bottom-right toast feedback
+     */
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    /**
+     * Render Curated Collection Grid
+     */
+    function renderProductGrid() {
+      const grid = document.getElementById('product-grid');
+      let filtered = PRODUCTS.filter(p => state.activeCategory === 'All' || p.category === state.activeCategory);
+
+      if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.priceUSD - b.priceUSD);
+      } else if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.priceUSD - a.priceUSD);
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const isSaved = state.wishlist.includes(product.id);
+        const badgeHTML = product.badge
+          ? `<span class="absolute top-3 left-3 z-10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] ${
+              product.badgeTone === 'carmine' ? 'bg-carmine text-alabaster' : 'bg-obsidian text-alabaster'
+            }">${product.badge}</span>`
+          : '';
+
+        const swatchesHTML = product.colors.map((c, idx) => `
+          <span title="${c.name}" class="w-3.5 h-3.5 rounded-full border ${idx === 0 ? 'ring-1 ring-obsidian ring-offset-2 ring-offset-alabaster' : 'border-hairline'}" style="background-color: ${c.hex};"></span>
+        `).join('');
+
+        const sizesHTML = product.sizes.map(sz => `
+          <button 
+            type="button"
+            onclick="event.stopPropagation(); addToBag(${product.id}, '${sz}', '${product.colors[0].name}')"
+            class="px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] border border-hairline bg-alabaster/95 hover:bg-obsidian hover:text-alabaster hover:border-obsidian transition-colors">
+            ${sz}
+          </button>
+        `).join('');
+
+        return `
+          <article onclick="openProductModal(${product.id})" class="group cursor-pointer flex flex-col">
+            <!-- 3:4 Portrait Image Frame with Dual-State Cross-Fade -->
+            <div class="relative aspect-[3/4] bg-linen overflow-hidden border border-hairline mb-4">
+              ${badgeHTML}
+              
+              <!-- Wishlist Heart Button -->
+              <button 
+                type="button"
+                onclick="event.stopPropagation(); toggleWishlist(${product.id})"
+                aria-label="Save ${product.title} to Wishlist"
+                class="absolute top-3 right-3 z-10 w-8 h-8 bg-alabaster/85 backdrop-blur-xs border border-hairline flex items-center justify-center hover:bg-obsidian hover:text-alabaster transition-colors">
+                <svg class="w-4 h-4 ${isSaved ? 'fill-carmine stroke-carmine' : 'fill-none stroke-current'}" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path d="M12 20.5s-7.5-4.7-7.5-10.3A4.7 4.7 0 019.2 5.5c1.6 0 2.8.8 2.8.8s1.2-.8 2.8-.8a4.7 4.7 0 014.7 4.7c0 5.6-7.5 10.3-7.5 10.3z" />
+                </svg>
+              </button>
+
+              <!-- Primary Studio Image -->
+              <img 
+                src="${product.primaryImg}" 
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/EBE7DF/111111?text=${encodeURIComponent(product.title)}';"
+                alt="${product.title}" 
+                class="w-full h-full object-cover object-center transition-opacity duration-700 ease-editorial group-hover:opacity-0"
+              />
+              <!-- Secondary On-Model Hover Image -->
+              <img 
+                src="${product.secondaryImg}" 
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/DCD7CD/111111?text=EDITORIAL+VIEW';"
+                alt="${product.title} alternate angle" 
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-700 ease-editorial group-hover:opacity-100 group-hover:scale-100"
+              />
+
+              <!-- Instant + Quick Add Size Bar -->
+              <div class="absolute bottom-0 inset-x-0 bg-alabaster/95 backdrop-blur-md border-t border-hairline p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-editorial">
+                <span class="block font-mono text-[9px] uppercase tracking-[0.16em] text-stone mb-1.5">+ QUICK ADD SIZE</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${sizesHTML}
+                </div>
+              </div>
+            </div>
+
+            <!-- Garment Metadata -->
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <h3 class="font-serif text-xl leading-snug group-hover:text-ochre transition-colors">${product.title}</h3>
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-stone mt-1">${product.fabric}</p>
+              </div>
+              <span class="font-mono text-xs text-obsidian shrink-0 pt-1">${formatPrice(product.priceUSD)}</span>
+            </div>
+
+            <!-- Swatch Dots -->
+            <div class="flex items-center space-x-2 mt-3">
+              ${swatchesHTML}
+              <span class="font-mono text-[10px] text-stone pl-1">${product.colors[0].name}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Render Interactive Shoppable Lookbook Right Panel
+     */
+    function renderLookbookPanel() {
+      const product = PRODUCTS.find(p => p.id === state.activeLookbookProductId) || PRODUCTS[0];
+      const panel = document.getElementById('lookbook-detail-panel');
+
+      // Highlight active pin
+      document.querySelectorAll('.lookbook-pin').forEach(pin => {
+        const pinId = Number(pin.dataset.productId);
+        if (pinId === product.id) {
+          pin.classList.add('bg-ochre', 'scale-110');
+          pin.classList.remove('bg-obsidian');
+        } else {
+          pin.classList.remove('bg-ochre', 'scale-110');
+          pin.classList.add('bg-obsidian');
+        }
+      });
+
+      panel.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between border-b border-hairline pb-4">
+            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ochre">FEATURED IN LOOK 01</span>
+            <span class="font-mono text-[11px] text-stone">${product.sku}</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-1 aspect-[3/4] bg-linen border border-hairline overflow-hidden">
+              <img src="${product.primaryImg}" alt="${product.title}" class="w-full h-full object-cover" />
+            </div>
+            <div class="col-span-2 space-y-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">${product.category}</span>
+              <h3 class="font-serif text-2xl sm:text-3xl leading-tight">${product.title}</h3>
+              <p class="font-mono text-sm text-obsidian">${formatPrice(product.priceUSD)}</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-obsidian/80 leading-relaxed">
+            ${product.description}
+          </p>
+
+          <div class="pt-2">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.15em] text-stone">SELECT SIZE TO ADD</span>
+              <button type="button" onclick="openSizeGuide()" class="font-mono text-[10px] uppercase tracking-[0.14em] underline hover:text-ochre">Size Chart</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${product.sizes.map((sz, i) => `
+                <button type="button" onclick="selectLookbookSize(this, '${sz}')" class="lb-size-btn px-4 py-2 font-mono text-xs border ${i === 1 || product.sizes.length === 1 ? 'border-obsidian bg-obsidian text-alabaster' : 'border-hairline hover:border-obsidian'} transition-colors" data-size="${sz}">
+                  ${sz}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-8 mt-8 border-t border-hairline flex flex-col sm:flex-row gap-3">
+          <button 
+            type="button" 
+            onclick="addLookbookItemToBag(${product.id})"
+            class="flex-1 btn-editorial border border-obsidian bg-obsidian text-alabaster py-4 px-6 font-mono text-xs uppercase tracking-[0.16em]">
+            Add Piece to Bag — ${formatPrice(product.priceUSD)}
+          </button>
+          <button 
+            type="button" 
+            onclick="openProductModal(${product.id})"
+            class="border border-hairline hover:border-obsidian py-4 px-5 font-mono text-xs uppercase tracking-[0.14em] transition-colors">
+            Full Details
+          </button>
+        </div>
+      `;
+    }
+
+    function selectLookbookSize(btn, size) {
+      document.querySelectorAll('.lb-size-btn').forEach(b => {
+        b.classList.remove('border-obsidian', 'bg-obsidian', 'text-alabaster');
+        b.classList.add('border-hairline');
+      });
+      btn.classList.remove('border-hairline');
+      btn.classList.add('border-obsidian', 'bg-obsidian', 'text-alabaster');
+    }
+
+    function addLookbookItemToBag(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      const activeSizeBtn = document.querySelector('.lb-size-btn.bg-obsidian');
+      const size = activeSizeBtn ? activeSizeBtn.dataset.size : product.sizes[0];
+      addToBag(productId, size, product.colors[0].name);
+    }
+
+    /**
+     * Product Detail View (PDP) Modal Logic
+     */
+    let activePdpState = { productId: null, selectedSize: null, selectedColor: null };
+
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      activePdpState = {
+        productId: product.id,
+        selectedSize: product.sizes.includes('M') ? 'M' : product.sizes[0],
+        selectedColor: product.colors[0].name
+      };
+
+      document.getElementById('pdp-modal-sku').textContent = `SKU: ${product.sku} — ${product.category.toUpperCase()}`;
+      const pdpContent = document.getElementById('pdp-content');
+
+      const pairings = product.pairsWith.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+
+      pdpContent.innerHTML = `
+        <!-- Left Gallery with Macro Fabric Zoom -->
+        <div class="lg:col-span-6 bg-linen/60 border-b lg:border-b-0 lg:border-r border-hairline p-6 sm:p-8 flex flex-col justify-between">
+          <div id="pdp-zoom-box" onclick="this.classList.toggle('zoomed')" class="macro-zoom-container relative aspect-[3/4] bg-linen overflow-hidden border border-hairline">
+            <img id="pdp-main-img" src="${product.primaryImg}" alt="${product.title}" class="w-full h-full object-cover transition-transform duration-500 ease-editorial" />
+            <span class="absolute bottom-3 right-3 bg-alabaster/90 backdrop-blur-xs border border-hairline px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em]">
+              Click Image for Macro Weave Zoom
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between mt-4 gap-4">
+            <div class="flex gap-3">
+              <button type="button" onclick="document.getElementById('pdp-main-img').src='${product.primaryImg}'" class="w-16 h-20 border border-obsidian overflow-hidden">
+                <img src="${product.primaryImg}" alt="Studio view" class="w-full h-full object-cover" />
+              </button>
+              <button type="button" onclick="document.getElementById('pdp-main-img').src='${product.secondaryImg}'" class="w-16 h-20 border border-hairline hover:border-obsidian overflow-hidden">
+                <img src="${product.secondaryImg}" alt="Editorial view" class="w-full h-full object-cover" />
+              </button>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-stone text-right">
+              ${product.modelNote}
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Sticky Purchase & Provenance Details -->
+        <div class="lg:col-span-6 p-6 sm:p-10 space-y-6 max-h-[85vh] overflow-y-auto">
+          <div>
+            ${product.badge ? `<span class="inline-block font-mono text-[10px] uppercase tracking-[0.16em] text-ochre mb-2">${product.badge}</span>` : ''}
+            <h2 class="font-serif text-3xl sm:text-4xl leading-tight">${product.title}</h2>
+            <p class="font-mono text-lg text-obsidian mt-2">${formatPrice(product.priceUSD)}</p>
+          </div>
+
+          <p class="text-sm text-obsidian/80 leading-relaxed">
+            ${product.description}
+          </p>
+
+          <!-- Color Swatch Selection -->
+          <div class="pt-2">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.15em] text-stone mb-2">
+              COLORWAY: <strong id="pdp-color-label" class="text-obsidian font-normal">${activePdpState.selectedColor}</strong>
+            </span>
+            <div class="flex items-center gap-3">
+              ${product.colors.map((c, idx) => `
+                <button type="button" onclick="selectPdpColor(this, '${c.name}')" class="pdp-color-btn w-7 h-7 rounded-full border ${idx === 0 ? 'ring-1 ring-obsidian ring-offset-2 ring-offset-alabaster' : 'border-hairline'}" style="background-color: ${c.hex};" title="${c.name}"></button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Size Selection -->
+          <div class="pt-2">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.15em] text-stone">SELECT SIZE</span>
+              <button type="button" onclick="openSizeGuide()" class="font-mono text-[10px] uppercase tracking-[0.14em] underline hover:text-ochre">
+                CM / IN Measurement Chart
+              </button>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              ${product.sizes.map(sz => `
+                <button type="button" onclick="selectPdpSize(this, '${sz}')" class="pdp-size-btn py-2.5 font-mono text-xs border ${sz === activePdpState.selectedSize ? 'border-obsidian bg-obsidian text-alabaster' : 'border-hairline hover:border-obsidian'} transition-colors">
+                  ${sz}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Primary CTA Row -->
+          <div class="flex gap-3 pt-2">
+            <button type="button" onclick="addToBag(${product.id}, activePdpState.selectedSize, activePdpState.selectedColor); closeProductModal();" class="flex-1 btn-editorial border border-obsidian bg-obsidian text-alabaster py-4 font-mono text-xs uppercase tracking-[0.18em]">
+              Add to Bag — ${formatPrice(product.priceUSD)}
+            </button>
+            <button type="button" onclick="toggleWishlist(${product.id})" class="px-4 border border-hairline hover:border-obsidian flex items-center justify-center" title="Save to Wishlist">
+              ♥
+            </button>
+          </div>
+
+          <!-- Editorial Accordions -->
+          <div class="divide-y divide-hairline border-y border-hairline text-xs">
+            <details class="py-3.5 group" open>
+              <summary class="font-mono uppercase tracking-[0.14em] cursor-pointer flex justify-between items-center list-none">
+                <span>Fabric Provenance</span>
+                <span class="text-stone">+</span>
+              </summary>
+              <p class="pt-2.5 text-stone leading-relaxed">${product.provenance}</p>
+            </details>
+            <details class="py-3.5">
+              <summary class="font-mono uppercase tracking-[0.14em] cursor-pointer flex justify-between items-center list-none">
+                <span>Care & Preservation</span>
+                <span class="text-stone">+</span>
+              </summary>
+              <p class="pt-2.5 text-stone leading-relaxed">${product.care}</p>
+            </details>
+            <details class="py-3.5">
+              <summary class="font-mono uppercase tracking-[0.14em] cursor-pointer flex justify-between items-center list-none">
+                <span>Worldwide Express Delivery</span>
+                <span class="text-stone">+</span>
+              </summary>
+              <p class="pt-2.5 text-stone leading-relaxed">Dispatched within 24 hours in a signature garment bag via DHL Express insured courier.</p>
+            </details>
+          </div>
+
+          <!-- Complete the Look Pairing -->
+          ${pairings.length ? `
+            <div class="pt-2">
+              <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-stone mb-3">COMPLETE THE LOOK</span>
+              <div class="grid grid-cols-2 gap-3">
+                ${pairings.map(pair => `
+                  <div onclick="openProductModal(${pair.id})" class="flex items-center gap-3 p-2 border border-hairline hover:border-obsidian cursor-pointer bg-linen/40">
+                    <img src="${pair.primaryImg}" alt="${pair.title}" class="w-12 h-16 object-cover shrink-0" />
+                    <div class="min-w-0">
+                      <p class="font-serif text-sm truncate">${pair.title}</p>
+                      <p class="font-mono text-[11px] text-stone">${formatPrice(pair.priceUSD)}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      document.getElementById('pdp-modal').classList.remove('hidden');
+    }
+
+    function selectPdpColor(btn, colorName) {
+      activePdpState.selectedColor = colorName;
+      document.getElementById('pdp-color-label').textContent = colorName;
+      document.querySelectorAll('.pdp-color-btn').forEach(b => b.classList.remove('ring-1', 'ring-obsidian', 'ring-offset-2', 'ring-offset-alabaster'));
+      btn.classList.add('ring-1', 'ring-obsidian', 'ring-offset-2', 'ring-offset-alabaster');
+    }
+
+    function selectPdpSize(btn, size) {
+      activePdpState.selectedSize = size;
+      document.querySelectorAll('.pdp-size-btn').forEach(b => {
+        b.classList.remove('border-obsidian', 'bg-obsidian', 'text-alabaster');
+        b.classList.add('border-hairline');
+      });
+      btn.classList.remove('border-hairline');
+      btn.classList.add('border-obsidian', 'bg-obsidian', 'text-alabaster');
+    }
+
+    function closeProductModal() {
+      document.getElementById('pdp-modal').classList.add('hidden');
+    }
+
+    /**
+     * Shopping Bag State & Drawer Rendering
+     */
+    function addToBag(productId, size, color) {
+      const existing = state.bag.find(item => item.productId === productId && item.size === size && item.color === color);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ productId, size, color, qty: 1 });
+      }
+      updateBagUI();
+      const prod = PRODUCTS.find(p => p.id === productId);
+      showToast(`${prod.title} (${size}) added to bag`);
+    }
+
+    function updateBagQty(index, delta) {
+      state.bag[index].qty += delta;
+      if (state.bag[index].qty <= 0) {
+        state.bag.splice(index, 1);
+      }
+      updateBagUI();
+    }
+
+    function removeBagItem(index) {
+      state.bag.splice(index, 1);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      const totalItems = state.bag.reduce((sum, item) => sum + item.qty, 0);
+      const subtotalUSD = state.bag.reduce((sum, item) => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        return sum + (prod.priceUSD * item.qty);
+      }, 0);
+
+      document.getElementById('bag-count-badge').textContent = `(${totalItems})`;
+      document.getElementById('drawer-bag-count').textContent = `(${totalItems})`;
+      document.getElementById('bag-subtotal').textContent = formatPrice(subtotalUSD);
+      document.getElementById('checkout-final-total').textContent = formatPrice(subtotalUSD);
+
+      // Shipping Threshold ($800 USD)
+      const thresholdUSD = 800;
+      const pct = Math.min(100, (subtotalUSD / thresholdUSD) * 100);
+      document.getElementById('shipping-progress-bar').style.width = `${pct}%`;
+      const shipTextEl = document.getElementById('shipping-progress-text');
+      if (subtotalUSD >= thresholdUSD) {
+        shipTextEl.textContent = "✓ Complimentary DHL Express worldwide shipping unlocked.";
+      } else {
+        const diff = thresholdUSD - subtotalUSD;
+        shipTextEl.textContent = `Add ${formatPrice(diff)} more for complimentary worldwide express shipping.`;
+      }
+
+      const container = document.getElementById('bag-items-container');
+      const checkoutBtn = document.getElementById('checkout-trigger-btn');
+
+      if (state.bag.length === 0) {
+        checkoutBtn.disabled = true;
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16 space-y-4">
+            <p class="font-serif text-2xl text-stone">Your atelier bag is empty.</p>
+            <button type="button" onclick="closeBagDrawer()" class="font-mono text-xs uppercase tracking-[0.16em] border-b border-obsidian pb-1">
+              Explore Collection 04
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      container.innerHTML = state.bag.map((item, idx) => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        return `
+          <div class="flex gap-4 pb-6 border-b border-hairline">
+            <img src="${prod.primaryImg}" alt="${prod.title}" class="w-20 h-28 object-cover border border-hairline bg-linen shrink-0" />
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start gap-2">
+                  <h4 class="font-serif text-lg leading-snug">${prod.title}</h4>
+                  <button type="button" onclick="removeBagItem(${idx})" class="font-mono text-[10px] text-stone hover:text-carmine">REMOVE</button>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-stone mt-1">
+                  SIZE: ${item.size} • ${item.color}
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3">
+                <div class="inline-flex items-center border border-hairline font-mono text-xs">
+                  <button type="button" onclick="updateBagQty(${idx}, -1)" class="px-2.5 py-1 hover:bg-linen">−</button>
+                  <span class="px-3 py-1">${item.qty}</span>
+                  <button type="button" onclick="updateBagQty(${idx}, 1)" class="px-2.5 py-1 hover:bg-linen">+</button>
+                </div>
+                <span class="font-mono text-xs">${formatPrice(prod.priceUSD * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openBagDrawer() {
+      document.getElementById('bag-drawer-backdrop').classList.remove('hidden');
+    }
+    function closeBagDrawer() {
+      document.getElementById('bag-drawer-backdrop').classList.add('hidden');
+    }
+
+    /**
+     * Wishlist State & Drawer Rendering
+     */
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast(`Removed from Saved Wardrobe`);
+      } else {
+        state.wishlist.push(productId);
+        showToast(`${prod.title} saved to wardrobe`);
+      }
+      updateWishlistUI();
+      renderProductGrid();
+    }
+
+    function updateWishlistUI() {
+      document.getElementById('wishlist-count-badge').textContent = `(${state.wishlist.length})`;
+      const container = document.getElementById('wishlist-items-container');
+
+      if (state.wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-20 space-y-3">
+            <p class="font-serif text-2xl text-stone">No saved silhouettes yet.</p>
+            <p class="text-xs text-stone">Tap the heart icon on any garment to curate your personal edit.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const prod = PRODUCTS.find(p => p.id === id);
+        const defaultSize = prod.sizes.includes('M') ? 'M' : prod.sizes[0];
+        return `
+          <div class="flex gap-4 pb-6 border-b border-hairline">
+            <img src="${prod.primaryImg}" alt="${prod.title}" class="w-20 h-28 object-cover border border-hairline shrink-0" />
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start">
+                  <h4 class="font-serif text-lg leading-snug">${prod.title}</h4>
+                  <button type="button" onclick="toggleWishlist(${prod.id})" class="font-mono text-[10px] text-stone hover:text-carmine">✕</button>
+                </div>
+                <p class="font-mono text-xs text-obsidian mt-1">${formatPrice(prod.priceUSD)}</p>
+              </div>
+              <button 
+                type="button" 
+                onclick="addToBag(${prod.id}, '${defaultSize}', '${prod.colors[0].name}'); document.getElementById('wishlist-drawer-backdrop').classList.add('hidden'); openBagDrawer();"
+                class="w-full py-2 border border-obsidian font-mono text-[10px] uppercase tracking-[0.15em] hover:bg-obsidian hover:text-alabaster transition-colors">
+                Move to Bag (${defaultSize})
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Size Guide Table Rendering (CM / IN)
+     */
+    function renderSizeGuideTable() {
+      const data = state.sizeGuideUnit === 'CM' ? SIZE_CHART_CM : SIZE_CHART_IN;
+      document.querySelectorAll('.sg-unit-label').forEach(el => el.textContent = state.sizeGuideUnit);
+      document.getElementById('size-guide-tbody').innerHTML = data.map(row => `
+        <tr class="hover:bg-linen/50">
+          <td class="p-3.5 font-medium">${row.size}</td>
+          <td class="p-3.5 text-stone">${row.chest}</td>
+          <td class="p-3.5 text-stone">${row.waist}</td>
+          <td class="p-3.5 text-stone">${row.hips}</td>
+          <td class="p-3.5 text-stone">${row.shoulder}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openSizeGuide() {
+      renderSizeGuideTable();
+      document.getElementById('size-guide-modal').classList.remove('hidden');
+    }
+
+    /**
+     * Update Bespoke Salon Prices on Currency Change
+     */
+    function updateBespokeCurrencyDisplay() {
+      document.querySelectorAll('.bespoke-price').forEach(el => {
+        const usd = Number(el.dataset.usd);
+        el.textContent = formatPrice(usd);
+      });
+      document.getElementById('summary-price').textContent = formatPrice(state.bespoke.priceUSD);
+    }
+
+    /**
+     * Live Search Filtering
+     */
+    function renderSearchResults(query = '') {
+      const q = query.trim().toLowerCase();
+      const matches = PRODUCTS.filter(p => 
+        p.title.toLowerCase().includes(q) || 
+        p.fabric.toLowerCase().includes(q) || 
+        p.category.toLowerCase().includes(q)
+      );
+
+      document.getElementById('search-results').innerHTML = matches.map(p => `
+        <div onclick="document.getElementById('search-overlay').classList.add('hidden'); openProductModal(${p.id});" class="cursor-pointer group border border-hairline p-3 bg-linen/30 hover:border-obsidian transition-colors">
+          <div class="aspect-[3/4] overflow-hidden bg-linen mb-3">
+            <img src="${p.primaryImg}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <h4 class="font-serif text-lg">${p.title}</h4>
+          <p class="font-mono text-xs text-stone mt-1">${formatPrice(p.priceUSD)}</p>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * Initialize Event Listeners & DOM
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initial Renders
+      renderProductGrid();
+      renderLookbookPanel();
+      updateBagUI();
+      updateWishlistUI();
+      renderSearchResults();
+
+      // Navbar Scroll Glassmorphism Transition
+      const navbar = document.getElementById('main-navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) {
+          navbar.classList.add('bg-alabaster/90', 'backdrop-blur-md', 'text-obsidian', 'border-hairline');
+          navbar.classList.remove('text-alabaster', 'border-transparent');
+        } else {
+          navbar.classList.remove('bg-alabaster/90', 'backdrop-blur-md', 'text-obsidian', 'border-hairline');
+          navbar.classList.add('text-alabaster', 'border-transparent');
+        }
+      });
+
+      // Mobile Menu Toggle
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu-panel').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => document.getElementById('mobile-menu-panel').classList.add('hidden'));
+      });
+
+      // Multi-Currency Switcher
+      document.getElementById('currency-selector').addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        renderProductGrid();
+        renderLookbookPanel();
+        updateBagUI();
+        updateWishlistUI();
+        updateBespokeCurrencyDisplay();
+        showToast(`Currency updated to ${state.currency}`);
+      });
+
+      // Category Tabs
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeCategory = tab.dataset.category;
+          document.querySelectorAll('.category-tab').forEach(t => {
+            t.classList.remove('bg-obsidian', 'text-alabaster', 'border-obsidian');
+            t.classList.add('bg-transparent', 'text-obsidian', 'border-hairline');
+          });
+          tab.classList.remove('bg-transparent', 'text-obsidian', 'border-hairline');
+          tab.classList.add('bg-obsidian', 'text-alabaster', 'border-obsidian');
+          renderProductGrid();
+        });
+      });
+
+      // Sort Selector
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderProductGrid();
+      });
+
+      // Lookbook Hotspot Pins
+      document.querySelectorAll('.lookbook-pin').forEach(pin => {
+        pin.addEventListener('click', () => {
+          state.activeLookbookProductId = Number(pin.dataset.productId);
+          renderLookbookPanel();
+        });
+      });
+
+      // Bespoke Silhouette Selection
+      document.querySelectorAll('.bespoke-silhouette-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.bespoke-silhouette-btn').forEach(b => {
+            b.classList.remove('border-ochre', 'bg-alabaster/5');
+            b.classList.add('border-alabaster/15');
+          });
+          btn.classList.remove('border-alabaster/15');
+          btn.classList.add('border-ochre', 'bg-alabaster/5');
+
+          state.bespoke.silhouette = btn.dataset.silhouette;
+          state.bespoke.priceUSD = Number(btn.dataset.price);
+          document.getElementById('summary-silhouette').textContent = state.bespoke.silhouette;
+          document.getElementById('summary-price').textContent = formatPrice(state.bespoke.priceUSD);
+        });
+      });
+
+      // Bespoke Fabric Selection
+      document.querySelectorAll('.bespoke-fabric-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.bespoke-fabric-btn').forEach(b => {
+            b.classList.remove('border-ochre', 'bg-alabaster/5');
+            b.classList.add('border-alabaster/15');
+          });
+          btn.classList.remove('border-alabaster/15');
+          btn.classList.add('border-ochre', 'bg-alabaster/5');
+
+          state.bespoke.fabric = btn.dataset.fabric;
+          document.getElementById('selected-fabric-label').textContent = state.bespoke.fabric;
+          document.getElementById('summary-fabric').textContent = state.bespoke.fabric;
+        });
+      });
+
+      // Bespoke Measurement Unit Toggle (CM / IN)
+      document.getElementById('bespoke-unit-cm').addEventListener('click', () => {
+        state.bespoke.unit = 'CM';
+        document.getElementById('bespoke-unit-cm').className = 'px-3 py-1 bg-alabaster text-obsidian';
+        document.getElementById('bespoke-unit-in').className = 'px-3 py-1 text-alabaster/70 hover:text-alabaster';
+        document.querySelectorAll('.unit-label').forEach(el => el.textContent = 'CM');
+      });
+      document.getElementById('bespoke-unit-in').addEventListener('click', () => {
+        state.bespoke.unit = 'IN';
+        document.getElementById('bespoke-unit-in').className = 'px-3 py-1 bg-alabaster text-obsidian';
+        document.getElementById('bespoke-unit-cm').className = 'px-3 py-1 text-alabaster/70 hover:text-alabaster';
+        document.querySelectorAll('.unit-label').forEach(el => el.textContent = 'IN');
+      });
+
+      // Bespoke Form Submission
+      document.getElementById('bespoke-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const clientName = document.getElementById('bespoke-name').value;
+        const clientEmail = document.getElementById('bespoke-email').value;
+        const mode = document.getElementById('bespoke-mode').value;
+        const refNum = `AV-BSP-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        const box = document.getElementById('bespoke-confirmation');
+        const txt = document.getElementById('bespoke-confirmation-text');
+        txt.textContent = `Reference ${refNum} created for ${clientName}. Our Master Tailor has dispatched your ${state.bespoke.silhouette} (${state.bespoke.fabric}) dossier and ${mode} invitation to ${clientEmail}.`;
+        box.classList.remove('hidden');
+        showToast('Bespoke Dossier Registered');
+      });
+
+      // Press Quote Switcher
+      document.querySelectorAll('.press-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.press;
+          const quoteEl = document.getElementById('press-quote');
+          quoteEl.style.opacity = '0';
+          setTimeout(() => {
+            quoteEl.textContent = PRESS_QUOTES[key];
+            quoteEl.style.opacity = '1';
+          }, 200);
+
+          document.querySelectorAll('.press-tab').forEach(t => {
+            t.classList.remove('text-obsidian', 'border-b', 'border-obsidian');
+            t.classList.add('text-stone');
+          });
+          tab.classList.remove('text-stone');
+          tab.classList.add('text-obsidian', 'border-b', 'border-obsidian');
+        });
+      });
+
+      // Newsletter Subscription
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('newsletter-feedback').classList.remove('hidden');
+        e.target.reset();
+        showToast('Subscribed to Private Client List');
+      });
+
+      // Search Overlay Controls
+      document.getElementById('search-open-btn').addEventListener('click', () => {
+        document.getElementById('search-overlay').classList.remove('hidden');
+        document.getElementById('search-input').focus();
+      });
+      document.getElementById('search-close-btn').addEventListener('click', () => {
+        document.getElementById('search-overlay').classList.add('hidden');
+      });
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        renderSearchResults(e.target.value);
+      });
+
+      // PDP & Size Guide Modal Close Handlers
+      document.getElementById('pdp-close-btn').addEventListener('click', closeProductModal);
+      document.getElementById('footer-size-guide-btn').addEventListener('click', openSizeGuide);
+      document.getElementById('size-guide-close-btn').addEventListener('click', () => {
+        document.getElementById('size-guide-modal').classList.add('hidden');
+      });
+      document.getElementById('sg-unit-cm').addEventListener('click', () => {
+        state.sizeGuideUnit = 'CM';
+        document.getElementById('sg-unit-cm').className = 'px-3 py-1 bg-obsidian text-alabaster';
+        document.getElementById('sg-unit-in').className = 'px-3 py-1 text-obsidian';
+        renderSizeGuideTable();
+      });
+      document.getElementById('sg-unit-in').addEventListener('click', () => {
+        state.sizeGuideUnit = 'IN';
+        document.getElementById('sg-unit-in').className = 'px-3 py-1 bg-obsidian text-alabaster';
+        document.getElementById('sg-unit-cm').className = 'px-3 py-1 text-obsidian';
+        renderSizeGuideTable();
+      });
+
+      // Bag & Wishlist Drawers
+      document.getElementById('bag-open-btn').addEventListener('click', openBagDrawer);
+      document.getElementById('bag-close-btn').addEventListener('click', closeBagDrawer);
+      document.getElementById('wishlist-open-btn').addEventListener('click', () => {
+        document.getElementById('wishlist-drawer-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('wishlist-close-btn').addEventListener('click', () => {
+        document.getElementById('wishlist-drawer-backdrop').classList.add('hidden');
+      });
+
+      // Checkout Flow
+      document.getElementById('checkout-trigger-btn').addEventListener('click', () => {
+        closeBagDrawer();
+        document.getElementById('checkout-success-box').classList.add('hidden');
+        document.getElementById('checkout-confirm-form').classList.remove('hidden');
+        document.getElementById('checkout-modal').classList.remove('hidden');
+      });
+      document.getElementById('checkout-close-btn').addEventListener('click', () => {
+        document.getElementById('checkout-modal').classList.add('hidden');
+      });
+      document.getElementById('checkout-confirm-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ref = `ORDER #AV-${Math.floor(100000 + Math.random() * 900000)}`;
+        document.getElementById('checkout-order-ref').textContent = ref;
+        document.getElementById('checkout-confirm-form').classList.add('hidden');
+        document.getElementById('checkout-success-box').classList.remove('hidden');
+        state.bag = [];
+        updateBagUI();
+      });
+
+      // Escape Key Closes Active Modals/Overlays
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('search-overlay').classList.add('hidden');
+          closeProductModal();
+          document.getElementById('size-guide-modal').classList.add('hidden');
+          closeBagDrawer();
+          document.getElementById('wishlist-drawer-backdrop').classList.add('hidden');
+          document.getElementById('checkout-modal').classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
